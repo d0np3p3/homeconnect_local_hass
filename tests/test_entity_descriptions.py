@@ -302,6 +302,10 @@ async def test_program_groups(mock_homeconnect_appliance: MockApplianceType) -> 
         "select_program_coffee_world",
         "select_program_cleaning",
     ]
+    # the cleaning routines have to be started on the appliance anyway
+    assert [
+        description.entity_registry_enabled_default for description in program_descriptions
+    ] == [True, True, False]
     assert [description.mapping for description in program_descriptions] == [
         {
             "ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso": (

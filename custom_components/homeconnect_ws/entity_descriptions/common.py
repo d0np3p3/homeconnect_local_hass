@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import sys
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -38,12 +38,29 @@ if TYPE_CHECKING:
     from homeconnect_websocket import HomeAppliance
 
 
+class ProgramGroup(NamedTuple):
+    """A group of programs getting its own select entity."""
+
+    prefix: str
+    key: str
+    enabled_default: bool = True
+
+
 # Coffee makers expose beverages, the "Coffee World" specialities and the cleaning
 # routines as one flat program list. Programs matching one of these prefixes get their own
-# select entity, so the cleaning routines aren't offered next to the beverages.
+# select entity, so the cleaning routines aren't offered next to the beverages. The
+# cleaning routines have to be started on the appliance anyway, so that select is disabled
+# by default.
 PROGRAM_GROUPS = (
-    ("ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.", "select_program_coffee_world"),
-    ("ConsumerProducts.CoffeeMaker.Program.CleaningModes.", "select_program_cleaning"),
+    ProgramGroup(
+        prefix="ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.",
+        key="select_program_coffee_world",
+    ),
+    ProgramGroup(
+        prefix="ConsumerProducts.CoffeeMaker.Program.CleaningModes.",
+        key="select_program_cleaning",
+        enabled_default=False,
+    ),
 )
 
 POWER_SWITCH_VALUE_MAPINGS = (
@@ -134,10 +151,10 @@ def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription |
 def group_programs(programs: dict[str, str]) -> dict[str, dict[str, str]]:
     """Split the program mapping into one mapping per select entity."""
     grouped: dict[str, dict[str, str]] = {"select_program": {}}
-    grouped.update({key: {} for _, key in PROGRAM_GROUPS})
+    grouped.update({group.key: {} for group in PROGRAM_GROUPS})
     for program, program_name in programs.items():
         key = next(
-            (key for prefix, key in PROGRAM_GROUPS if program.startswith(prefix)),
+            (group.key for group in PROGRAM_GROUPS if program.startswith(group.prefix)),
             "select_program",
         )
         grouped[key][program] = program_name
@@ -180,11 +197,13 @@ def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
                 mapping=sorted_programs,
             )
         ]
+        enabled_default = {group.key: group.enabled_default for group in PROGRAM_GROUPS}
         descriptions["program"] = [
             HCSelectEntityDescription(
                 key=key,
                 entity="BSH.Common.Root.SelectedProgram",
                 has_state_translation=False,
+                entity_registry_enabled_default=enabled_default.get(key, True),
                 mapping=mapping,
             )
             for key, mapping in group_programs(sorted_programs).items()
