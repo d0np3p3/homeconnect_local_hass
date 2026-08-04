@@ -8,6 +8,7 @@ from unittest.mock import Mock
 from custom_components.homeconnect_ws import entity_descriptions
 from custom_components.homeconnect_ws.entity_descriptions import (
     HCBinarySensorEntityDescription,
+    HCButtonEntityDescription,
     HCSelectEntityDescription,
     HCSensorEntityDescription,
     HCSwitchEntityDescription,
@@ -15,11 +16,17 @@ from custom_components.homeconnect_ws.entity_descriptions import (
 from custom_components.homeconnect_ws.entity_descriptions.common import (
     generate_power_switch,
     generate_program,
+    generate_start_button,
 )
 from custom_components.homeconnect_ws.helpers import merge_dicts
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
-from homeconnect_websocket.entities import Access, DeviceDescription, EntityDescription
+from homeconnect_websocket.entities import (
+    Access,
+    DeviceDescription,
+    EntityDescription,
+    Execution,
+)
 
 if TYPE_CHECKING:
     import pytest
@@ -216,6 +223,52 @@ async def test_program(mock_homeconnect_appliance: MockApplianceType) -> None:
     )
 
     appliance = await mock_homeconnect_appliance(description={})
+
+
+START_BUTTON = DeviceDescription(
+    program=[
+        EntityDescription(
+            uid=500,
+            name="BSH.Common.Program.Program1",
+            available=True,
+            execution=Execution.SELECT_AND_START,
+        ),
+    ],
+    selectedProgram=EntityDescription(
+        uid=600,
+        name="BSH.Common.Root.SelectedProgram",
+        access=Access.READ_WRITE,
+    ),
+    activeProgram=EntityDescription(
+        uid=700,
+        name="BSH.Common.Root.ActiveProgram",
+        access=Access.READ_WRITE,
+    ),
+)
+
+
+async def test_start_button(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test dynamic Start button."""
+    appliance = await mock_homeconnect_appliance(description=START_BUTTON)
+    assert generate_start_button(appliance) == HCButtonEntityDescription(
+        key="button_start_program",
+        entity="BSH.Common.Root.ActiveProgram",
+        # the button is available for SELECT_AND_START programs only, so it has to
+        # update when the selected program changes
+        entities=["BSH.Common.Root.SelectedProgram"],
+    )
+
+    description = DeviceDescription(**START_BUTTON)
+    description["program"] = [
+        EntityDescription(
+            uid=500,
+            name="BSH.Common.Program.Program1",
+            available=True,
+            execution=Execution.START_ONLY,
+        )
+    ]
+    appliance = await mock_homeconnect_appliance(description=description)
+    assert generate_start_button(appliance) is None
 
 
 COFFEE_MAKER_PROGRAM = DeviceDescription(
