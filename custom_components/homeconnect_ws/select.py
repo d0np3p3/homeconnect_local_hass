@@ -109,8 +109,13 @@ class HCProgram(HCSelect):
     @error_decorator
     async def async_select_option(self, option: str) -> None:
         selected_program = self._runtime_data.appliance.programs[self._rev_programs[option]]
-        options = build_program_options(selected_program)
         if selected_program.execution in (Execution.SELECT_ONLY, Execution.SELECT_AND_START):
-            await selected_program.select(options, override_options=True)
+            # Select without options. The values still belong to the previously selected
+            # program and the valid range of an option is program specific, so they can be
+            # out of range for the new program. The appliance then acknowledges the request
+            # but keeps the old program. It sends the values for the new program itself.
+            await selected_program.select({}, override_options=True)
         elif selected_program.execution == Execution.START_ONLY:
-            await selected_program.start(options, override_options=True)
+            await selected_program.start(
+                build_program_options(selected_program), override_options=True
+            )

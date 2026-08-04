@@ -207,14 +207,13 @@ async def test_select_program(
         blocking=True,
     )
 
+    # option values belong to the previously selected program and can be out of range
+    # for the new one, the appliance sends the values for the new program itself
     mock_appliance.session.send_sync.assert_awaited_once_with(
         Message(
             resource="/ro/selectedProgram",
             action=Action.POST,
-            data={
-                "program": 501,
-                "options": [{"uid": 401, "value": 1}, {"uid": 402, "value": 2}],
-            },
+            data={"program": 501, "options": []},
         )
     )
 
@@ -247,7 +246,7 @@ async def test_select_program_skips_options_without_value(
     mock_appliance: MockAppliance,
     patch_entity_description: None,  # noqa: ARG001
 ) -> None:
-    """Test options without a value are not send when selecting a program."""
+    """Test options without a value are not send when starting a start only program."""
     entity_id = "select.fake_brand_homeappliance_selectedprogram"
     assert await setup_config_entry(hass, MOCK_CONFIG_DATA)
     await mock_appliance.entities["Test.Option2"].update({"value": 2})
@@ -258,7 +257,7 @@ async def test_select_program_skips_options_without_value(
         SERVICE_SELECT_OPTION,
         {
             ATTR_ENTITY_ID: entity_id,
-            ATTR_OPTION: "test_program_program2",
+            ATTR_OPTION: "test_program_program3",
         },
         blocking=True,
     )
@@ -266,8 +265,8 @@ async def test_select_program_skips_options_without_value(
     # Test.Option1 has no value, sending it as null gets the request rejected
     mock_appliance.session.send_sync.assert_awaited_once_with(
         Message(
-            resource="/ro/selectedProgram",
+            resource="/ro/activeProgram",
             action=Action.POST,
-            data={"program": 501, "options": [{"uid": 402, "value": 2}]},
+            data={"program": 502, "options": [{"uid": 402, "value": 2}]},
         )
     )
