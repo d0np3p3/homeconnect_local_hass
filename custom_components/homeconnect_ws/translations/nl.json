@@ -252,7 +252,7 @@
       },
       "sensor_elapsed_program_time": {
         "name": "Verstreken tijd"
-      },      
+      },
       "sensor_program_progress": {
         "name": "Programmavoortgang"
       },
@@ -1479,7 +1479,12 @@
           "consumerproducts_coffeemaker_program_beverage_milkfroth": "Melkschuim",
           "consumerproducts_coffeemaker_program_beverage_ristretto": "Ristretto",
           "consumerproducts_coffeemaker_program_beverage_warmmilk": "Warme Melk",
-          "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Koffie XL",
+          "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Koffie XL"
+        }
+      },
+      "select_program_coffee_world": {
+        "name": "Coffee World",
+        "state": {
           "consumerproducts_coffeemaker_program_coffeeworld_americano": "Americano",
           "consumerproducts_coffeemaker_program_coffeeworld_blackeye": "Black Eye",
           "consumerproducts_coffeemaker_program_coffeeworld_cafeaulait": "Café au Lait",
@@ -1501,7 +1506,12 @@
           "consumerproducts_coffeemaker_program_coffeeworld_slowbrew": "Slow Brew",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerter": "Verlängerter",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerterbraun": "Verlängerter Braun",
-          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange",
+          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange"
+        }
+      },
+      "select_program_cleaning": {
+        "name": "Reinigingsprogramma",
+        "state": {
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceoffrinsing": "Apparaat Uit Spoelen",
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceonrinsing": "Apparaat Aan Spoelen",
           "consumerproducts_coffeemaker_program_cleaningmodes_calcnclean": "Calc & Clean",

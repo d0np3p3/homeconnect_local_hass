@@ -1294,7 +1294,12 @@
           "consumerproducts_coffeemaker_program_beverage_milkfroth": "Mjölkskum",
           "consumerproducts_coffeemaker_program_beverage_ristretto": "Ristretto",
           "consumerproducts_coffeemaker_program_beverage_warmmilk": "Varm mjölk",
-          "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Kaffe XL",
+          "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Kaffe XL"
+        }
+      },
+      "select_program_coffee_world": {
+        "name": "Coffee World",
+        "state": {
           "consumerproducts_coffeemaker_program_coffeeworld_americano": "Americano",
           "consumerproducts_coffeemaker_program_coffeeworld_blackeye": "Blackeye",
           "consumerproducts_coffeemaker_program_coffeeworld_cafeaulait": "Café au Lait",
@@ -1316,7 +1321,12 @@
           "consumerproducts_coffeemaker_program_coffeeworld_slowbrew": "Slow Brew",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerter": "Verlängerter",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerterbraun": "Verlängerter Braun",
-          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange",
+          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange"
+        }
+      },
+      "select_program_cleaning": {
+        "name": "Rengöringsprogram",
+        "state": {
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceoffrinsing": "Sköljning vid avstängning",
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceonrinsing": "Sköljning vid start",
           "consumerproducts_coffeemaker_program_cleaningmodes_calcnclean": "Avkalkning & rengöring",

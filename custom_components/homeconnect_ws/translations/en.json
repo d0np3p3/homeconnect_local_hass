@@ -2755,6 +2755,19 @@
           "consumerproducts_coffeemaker_program_beverage_ristretto": "Ristretto",
           "consumerproducts_coffeemaker_program_beverage_warmmilk": "Warm Milk",
           "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Coffee XL",
+          "laundrycare_common_program_memory1": "Memory 1",
+          "laundrycare_common_program_memory2": "Memory 2",
+          "laundrycare_common_program_memory3": "Memory 3",
+          "laundrycare_common_program_memory4": "Memory 4",
+          "laundrycare_common_program_memory5": "Memory 5",
+          "laundrycare_common_program_memory6": "Memory 6",
+          "laundrycare_common_program_memory7": "Memory 7",
+          "laundrycare_common_program_memory8": "Memory 8"
+        }
+      },
+      "select_program_coffee_world": {
+        "name": "Coffee World",
+        "state": {
           "consumerproducts_coffeemaker_program_coffeeworld_americano": "Americano",
           "consumerproducts_coffeemaker_program_coffeeworld_blackeye": "Blackeye",
           "consumerproducts_coffeemaker_program_coffeeworld_cafeaulait": "Café au Lait",
@@ -2776,7 +2789,12 @@
           "consumerproducts_coffeemaker_program_coffeeworld_slowbrew": "Slow Brew",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerter": "Verlängerter",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerterbraun": "Verlängerter Braun",
-          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange",
+          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange"
+        }
+      },
+      "select_program_cleaning": {
+        "name": "Cleaning Program",
+        "state": {
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceoffrinsing": "Rinse while turn off",
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceonrinsing": "Rinse while turn on",
           "consumerproducts_coffeemaker_program_cleaningmodes_calcnclean": "Calc'n'clean",
@@ -2790,15 +2808,7 @@
           "consumerproducts_coffeemaker_program_cleaningmodes_replacewaterfilter": "Replace Water Filter",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsemilksystem": "Rinse Milk System",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsewaterfilter": "Rinse Water Filter",
-          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Special Rinsing",
-          "laundrycare_common_program_memory1": "Memory 1",
-          "laundrycare_common_program_memory2": "Memory 2",
-          "laundrycare_common_program_memory3": "Memory 3",
-          "laundrycare_common_program_memory4": "Memory 4",
-          "laundrycare_common_program_memory5": "Memory 5",
-          "laundrycare_common_program_memory6": "Memory 6",
-          "laundrycare_common_program_memory7": "Memory 7",
-          "laundrycare_common_program_memory8": "Memory 8"
+          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Special Rinsing"
         }
       },
       "select_sensitivity_turbidity": {
@@ -3332,11 +3342,11 @@
       "select_chiller_common_preset": {
         "name": "Chiller preset",
         "state": {
-          "meatfish": "29°F \uD83D\uDCA7 (Meat/Fish)",
-          "fruit": "32°F \uD83D\uDCA7 (Fruit)",
-          "vegetables": "32°F \uD83D\uDCA7\uD83D\uDCA7 (Vegetables)",
-          "beverages": "34°F \uD83D\uDCA7 (Beverages)",
-          "snacks": "40°F \uD83D\uDCA7 (Snacks/Misc.)",
+          "meatfish": "29°F 💧 (Meat/Fish)",
+          "fruit": "32°F 💧 (Fruit)",
+          "vegetables": "32°F 💧💧 (Vegetables)",
+          "beverages": "34°F 💧 (Beverages)",
+          "snacks": "40°F 💧 (Snacks/Misc.)",
           "custom": "Custom"
         }
       },

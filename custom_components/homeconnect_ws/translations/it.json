@@ -867,6 +867,12 @@
           "laundrycare_dryer_program_shirtsblouses_sportfitness": "Sportswear"
         }
       },
+      "select_program_coffee_world": {
+        "name": "Coffee World"
+      },
+      "select_program_cleaning": {
+        "name": "Programma di pulizia"
+      },
       "select_start_in": {
         "name": "Avvio tra"
       },

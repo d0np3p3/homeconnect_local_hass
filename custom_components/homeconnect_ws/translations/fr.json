@@ -1199,7 +1199,12 @@
           "consumerproducts_coffeemaker_program_beverage_ristretto": "Ristretto",
           "consumerproducts_coffeemaker_program_beverage_warmmilk": "Lait chaud",
           "consumerproducts_coffeemaker_program_beverage_xlcoffee": "Café XL",
-          "consumerproducts_coffeemaker_program_beverage_coffeepot": "Cafetière",
+          "consumerproducts_coffeemaker_program_beverage_coffeepot": "Cafetière"
+        }
+      },
+      "select_program_coffee_world": {
+        "name": "Coffee World",
+        "state": {
           "consumerproducts_coffeemaker_program_coffeeworld_americano": "Americano",
           "consumerproducts_coffeemaker_program_coffeeworld_blackeye": "Black eye",
           "consumerproducts_coffeemaker_program_coffeeworld_cafeaulait": "Café au Lait",
@@ -1221,7 +1226,12 @@
           "consumerproducts_coffeemaker_program_coffeeworld_slowbrew": "Infusion lente",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerter": "Verlängerter",
           "consumerproducts_coffeemaker_program_coffeeworld_verlaengerterbraun": "Verlängerter Braun",
-          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange",
+          "consumerproducts_coffeemaker_program_coffeeworld_wienermelange": "Wiener Melange"
+        }
+      },
+      "select_program_cleaning": {
+        "name": "Programme de nettoyage",
+        "state": {
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceoffrinsing": "Rinçage à l'arrêt",
           "consumerproducts_coffeemaker_program_cleaningmodes_applianceonrinsing": "Rinçage au démarrage",
           "consumerproducts_coffeemaker_program_cleaningmodes_calcnclean": "Calc'nClean",

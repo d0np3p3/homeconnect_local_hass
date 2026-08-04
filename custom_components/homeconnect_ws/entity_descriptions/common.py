@@ -38,6 +38,14 @@ if TYPE_CHECKING:
     from homeconnect_websocket import HomeAppliance
 
 
+# Coffee makers expose beverages, the "Coffee World" specialities and the cleaning
+# routines as one flat program list. Programs matching one of these prefixes get their own
+# select entity, so the cleaning routines aren't offered next to the beverages.
+PROGRAM_GROUPS = (
+    ("ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.", "select_program_coffee_world"),
+    ("ConsumerProducts.CoffeeMaker.Program.CleaningModes.", "select_program_cleaning"),
+)
+
 POWER_SWITCH_VALUE_MAPINGS = (
     ("On", "MainsOff"),
     ("Standby", "MainsOff"),
@@ -115,6 +123,19 @@ def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription |
     return None
 
 
+def group_programs(programs: dict[str, str]) -> dict[str, dict[str, str]]:
+    """Split the program mapping into one mapping per select entity."""
+    grouped: dict[str, dict[str, str]] = {"select_program": {}}
+    grouped.update({key: {} for _, key in PROGRAM_GROUPS})
+    for program, program_name in programs.items():
+        key = next(
+            (key for prefix, key in PROGRAM_GROUPS if program.startswith(prefix)),
+            "select_program",
+        )
+        grouped[key][program] = program_name
+    return {key: mapping for key, mapping in grouped.items() if mapping}
+
+
 def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Door program select and sensor description."""
     pattern = re.compile(r"^BSH\.Common\.Program\.Favorite\.(.*)$")
@@ -153,11 +174,12 @@ def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
         ]
         descriptions["program"] = [
             HCSelectEntityDescription(
-                key="select_program",
+                key=key,
                 entity="BSH.Common.Root.SelectedProgram",
                 has_state_translation=False,
-                mapping=sorted_programs,
+                mapping=mapping,
             )
+            for key, mapping in group_programs(sorted_programs).items()
         ]
 
     return descriptions

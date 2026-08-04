@@ -99,11 +99,12 @@ class HCProgram(HCSelect):
         return list(self._programs.values())
 
     @property
-    def current_option(self) -> list[str] | None:
-        if self._runtime_data.appliance.selected_program:
-            if self._runtime_data.appliance.selected_program.name in self._programs:
-                return self._programs[self._runtime_data.appliance.selected_program.name]
-            return self._runtime_data.appliance.selected_program.name
+    def current_option(self) -> str | None:
+        # The programs are split over multiple select entities, so the selected program
+        # belongs to at most one of them.
+        selected_program = self._runtime_data.appliance.selected_program
+        if selected_program and selected_program.name in self._programs:
+            return self._programs[selected_program.name]
         return None
 
     @error_decorator

@@ -249,6 +249,12 @@
                 }
             },
             "select_program": {},
+            "select_program_coffee_world": {
+                "default": "mdi:coffee"
+            },
+            "select_program_cleaning": {
+                "default": "mdi:spray-bottle"
+            },
             "select_sensitivity_turbidity": {
                 "default": "mdi:water-opacity"
             },

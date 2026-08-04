@@ -248,7 +248,7 @@
       },
       "sensor_elapsed_program_time": {
         "name": "Прошедшее время программы"
-      },      
+      },
       "sensor_program_progress": {
         "name": "Прогресс программы"
       },
@@ -284,7 +284,7 @@
       "sensor_active_program": {
         "name": "Активная программа",
         "state": {
-"cooking_oven_program_cleaning_drying": "Сушка",
+          "cooking_oven_program_cleaning_drying": "Сушка",
           "cooking_oven_program_cleaning_easyclean": "Легкая очистка",
           "cooking_oven_program_cleaning_pyrolysis": "Пиролиз",
           "cooking_oven_program_dish_automatic_conv_beefroulade": "Говяжий рулет",
@@ -1198,6 +1198,12 @@
           "laundrycare_dryer_program_timewarm": "Программа по времени (теплая)",
           "laundrycare_dryer_program_towels": "Полотенца"
         }
+      },
+      "select_program_coffee_world": {
+        "name": "Coffee World"
+      },
+      "select_program_cleaning": {
+        "name": "Программа очистки"
       },
       "select_sensitivity_turbidity": {
         "name": "Чувствительность сенсора мутности",

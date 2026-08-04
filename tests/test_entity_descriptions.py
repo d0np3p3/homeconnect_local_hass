@@ -216,3 +216,53 @@ async def test_program(mock_homeconnect_appliance: MockApplianceType) -> None:
     )
 
     appliance = await mock_homeconnect_appliance(description={})
+
+
+COFFEE_MAKER_PROGRAM = DeviceDescription(
+    program=[
+        EntityDescription(
+            uid=301,
+            name="ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso",
+            available=True,
+        ),
+        EntityDescription(
+            uid=302,
+            name="ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Americano",
+            available=True,
+        ),
+        EntityDescription(
+            uid=303,
+            name="ConsumerProducts.CoffeeMaker.Program.CleaningModes.Descale",
+            available=True,
+        ),
+    ],
+)
+
+
+async def test_program_groups(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test the CoffeeMaker programs are split into separate select entities."""
+    appliance = await mock_homeconnect_appliance(description=COFFEE_MAKER_PROGRAM)
+    program_descriptions = generate_program(appliance)["program"]
+
+    assert [description.key for description in program_descriptions] == [
+        "select_program",
+        "select_program_coffee_world",
+        "select_program_cleaning",
+    ]
+    assert [description.mapping for description in program_descriptions] == [
+        {
+            "ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso": (
+                "consumerproducts_coffeemaker_program_beverage_espresso"
+            )
+        },
+        {
+            "ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Americano": (
+                "consumerproducts_coffeemaker_program_coffeeworld_americano"
+            )
+        },
+        {
+            "ConsumerProducts.CoffeeMaker.Program.CleaningModes.Descale": (
+                "consumerproducts_coffeemaker_program_cleaningmodes_descale"
+            )
+        },
+    ]
