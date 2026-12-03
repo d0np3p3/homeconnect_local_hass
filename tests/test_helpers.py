@@ -71,3 +71,12 @@ async def test_build_program_options(mock_homeconnect_appliance: MockApplianceTy
 
     await appliance.entities["Test.Option1"].update({"access": "Read"})
     assert build_program_options(program) == {402: 2}
+
+    # an option the appliance doesn't offer for this program keeps its old value,
+    # sending it anyway gets the request rejected
+    await appliance.entities["Test.Option1"].update({"access": "readwrite"})
+    await appliance.entities["Test.Option2"].update({"available": False})
+    assert build_program_options(program) == {401: 0}
+
+    await appliance.entities["Test.Option2"].update({"available": True})
+    assert build_program_options(program) == {401: 0, 402: 2}

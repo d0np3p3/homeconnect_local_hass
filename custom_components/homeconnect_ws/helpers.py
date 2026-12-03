@@ -113,16 +113,27 @@ def build_program_options(program: Program) -> dict[int, Any]:
     """
     Build the option set used to select or start a program.
 
-    Only writable options with a known value are included. An option without a value is
-    serialized as JSON null, which makes the appliance reject the whole request with
-    400 BadRequest. Every CoffeeMaker beverage program is affected, because
-    ConsumerProducts.CoffeeMaker.Option.DisplayName is part of its option set but never
-    reports a value.
+    Only writable options the appliance currently offers, with a known value, are
+    included. Anything else makes the appliance reject the whole request with
+    400 BadRequest:
+
+    - An option without a value is serialized as JSON null. Every CoffeeMaker beverage
+      program is affected, because ConsumerProducts.CoffeeMaker.Option.DisplayName is
+      part of its option set but never reports a value.
+    - An option the appliance marked unavailable for the selected program keeps the
+      value it was given for a previous one, so the value check alone doesn't catch it.
+      CoffeeMilkRatio on a CoffeeMaker does this: available for a milk beverage, not
+      available for the next program, value still set.
+
+    `available` is None while the appliance hasn't said anything about the option, which
+    is not the same as unavailable, so only an explicit False is skipped.
     """
     return {
         option.uid: option.value_shadow
         for option in program._options  # noqa: SLF001 Program has no public accessor for its options
-        if option.access == Access.READ_WRITE and option.value_shadow is not None
+        if option.access == Access.READ_WRITE
+        and option.value_shadow is not None
+        and option.available is not False
     }
 
 
