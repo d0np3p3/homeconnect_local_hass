@@ -81,8 +81,8 @@ def generate_start_button(appliance: HomeAppliance) -> EntityDescriptions:
         )
     )
     if len(programs) > 0:
-        # The button is only available for a SELECT_AND_START program, so it has to
-        # follow the selected program as well, not just the active one.
+        # The button is only available while a program is selected, so it has to follow
+        # the selected program as well, not just the active one.
         extra_entities = (
             ["BSH.Common.Root.SelectedProgram"]
             if "BSH.Common.Root.SelectedProgram" in appliance.entities

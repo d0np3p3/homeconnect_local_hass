@@ -542,6 +542,10 @@
           "laundrycare_washerdryer_program_sportfitness_sportfitness": "Waschen & Trocknen - Sportbekleidung",
           "laundrycare_washerdryer_program_washanddry_60": "Waschen & Trocknen - 60'",
           "laundrycare_washerdryer_program_downduvet_down": "Waschen & Trocknen - Daunen",
+          "cooking_common_program_hood_venting": "Lüfterstufe",
+          "cooking_common_program_hood_automatic": "Automatikbetrieb",
+          "cooking_common_program_hood_interval": "Intervall-Lüftung",
+          "cooking_common_program_hood_delayedshutoff": "Lüfternachlauf",
           "cooking_hob_program_dish_fryingsensor_aubergines": "Auberginen",
           "cooking_hob_program_dish_fryingsensor_bacon": "Speck",
           "cooking_hob_program_dish_fryingsensor_bechamelsauce": "Béchamelsauce",
@@ -1105,6 +1109,14 @@
         "name": "Geschätzte Verbleibende Programmlaufzeit"
       },
       "sensor_oven_water_tank": {
+        "name": "Wassertank",
+        "state": {
+          "ok": "OK",
+          "empty": "Leer",
+          "unplugged": "Ausgesteckt"
+        }
+      },
+      "sensor_oven_water_tank_group": {
         "name": "Wassertank{group_name}",
         "state": {
           "ok": "OK",
@@ -1114,6 +1126,9 @@
       },
       "sensor_oven_current_temperature": {
         "name": "Aktuelle Temperatur"
+      },
+      "sensor_oven_current_temperature_group": {
+        "name": "Aktuelle Temperatur{group_name}"
       },
       "sensor_oven_current_meatprobe_temperature": {
         "name": "Aktuelle Bratenthermometer Temperatur"
@@ -1202,7 +1217,7 @@
         "name": "Aktivkohlefilter-Sättigung"
       },
       "sensor_hob_zone_state": {
-        "name": "Zone {group_name} Status",
+        "name": "Zone{group_name} Status",
         "state": {
           "notselectable": "Nicht wählbar",
           "off": "Aus",
@@ -1211,7 +1226,7 @@
         }
       },
       "sensor_hob_zone_operationstate": {
-        "name": "Zone {group_name} Betriebszustand",
+        "name": "Zone{group_name} Betriebszustand",
         "state": {
           "inactive": "Inaktiv",
           "ready": "Bereit",
@@ -1225,7 +1240,7 @@
         }
       },
       "sensor_hob_zone_power_level": {
-        "name": "Zone {group_name} Leistungsstufe",
+        "name": "Zone{group_name} Leistungsstufe",
         "state": {
           "off": "Aus",
           "keepwarm": "Warmhalten",
@@ -1251,7 +1266,7 @@
         }
       },
       "sensor_hob_zone_frying_sensor_level": {
-        "name": "Zone {group_name} Bratsensor-Stufe",
+        "name": "Zone{group_name} Bratsensor-Stufe",
         "state": {
           "off": "Aus",
           "level01": "Stufe 1",
@@ -1273,22 +1288,22 @@
         }
       },
       "sensor_hob_zone_current_temperature": {
-        "name": "Zone {group_name} Aktuelle Temperatur"
+        "name": "Zone{group_name} Aktuelle Temperatur"
       },
       "sensor_hob_zone_heatup_progress": {
-        "name": "Zone {group_name} Aufheizfortschritt"
+        "name": "Zone{group_name} Aufheizfortschritt"
       },
       "sensor_hob_zone_duration": {
-        "name": "Zone {group_name} Timer-Einstellung"
+        "name": "Zone{group_name} Timer-Einstellung"
       },
       "sensor_hob_zone_elapsed_program_time": {
-        "name": "Zone {group_name} Verstrichene Zeit"
+        "name": "Zone{group_name} Verstrichene Zeit"
       },
       "sensor_hob_zone_remaining_program_time": {
-        "name": "Zone {group_name} Restzeit"
+        "name": "Zone{group_name} Restzeit"
       },
       "sensor_hob_zone_program_progress": {
-        "name": "Zone {group_name} Fortschritt"
+        "name": "Zone{group_name} Fortschritt"
       },
       "sensor_finish_in": {
         "name": "Fertig in"
@@ -1455,6 +1470,10 @@
           "laundrycare_washerdryer_program_sportfitness_sportfitness": "Waschen & Trocknen - Sportbekleidung",
           "laundrycare_washerdryer_program_washanddry_60": "Waschen & Trocknen - 60'",
           "laundrycare_washerdryer_program_downduvet_down": "Waschen & Trocknen - Daunen",
+          "cooking_common_program_hood_venting": "Lüfterstufe",
+          "cooking_common_program_hood_automatic": "Automatikbetrieb",
+          "cooking_common_program_hood_interval": "Intervall-Lüftung",
+          "cooking_common_program_hood_delayedshutoff": "Lüfternachlauf",
           "cooking_hob_program_dish_fryingsensor_aubergines": "Auberginen",
           "cooking_hob_program_dish_fryingsensor_bacon": "Speck",
           "cooking_hob_program_dish_fryingsensor_bechamelsauce": "Béchamelsauce",
@@ -2510,7 +2529,7 @@
         "name": "Kohlefiltertyp",
         "state": {
           "none": "Keine",
-          "fahrenheit": "Standard-Kohlefilter",
+          "basiccarbonfilter": "Standard-Kohlefilter",
           "regenerativecarbonfilter": "Regenerierbarer Kohlefilter"
         }
       }
